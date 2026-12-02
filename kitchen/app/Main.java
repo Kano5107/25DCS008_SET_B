@@ -1,0 +1,54 @@
+package kitchen.app;
+
+import kitchen.model.*;
+
+public class Main {
+    public static void main(String[] args) throws InterruptedException {
+
+
+        DaySales daySales = new DaySales();
+
+        Counter[] counters = {
+
+            new DineInCounter(new String[]{"Pasta", "Soup", "Sushi", "Pasta"}, daySales),
+
+            new DineInCounter(new String[]{"Soup", "Pasta", "Burger", "Pizza"}, daySales)
+
+        };
+
+
+        Thread[] threads = new Thread[counters.length];
+
+        for (int i = 0; i < counters.length; i++) {
+
+            threads[i] = new Thread(counters[i], counters[i].getName());
+
+            threads[i].start();
+
+        }
+
+
+        for (Thread thread : threads) {
+
+            thread.join();
+
+        }
+
+        System.out.println("---- Day summary ----");
+
+        int totalRejected = 0;
+
+        for (Counter counter : counters) {
+
+            System.out.printf("%s: %d bill(s), %d rejected, Rs. %d%n",
+                    counter.getName(), counter.getBills(), counter.getRejected(), counter.getAmount());
+            totalRejected += counter.getRejected();
+
+        }
+
+        
+        System.out.println("Total bills: " + daySales.getBillCount());
+        System.out.println("Rejected: " + totalRejected);
+        System.out.println("Day total: Rs. " + daySales.getTotal());
+    }
+}
