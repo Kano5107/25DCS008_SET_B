@@ -16,20 +16,3 @@ Department: Computer Science and Engineering
 
 
 
-Practical title and objective
-
-
-
-Project file structure
-
-
-
-Program description
-
-
-
-Compilation and execution commands
-
-
-
-Expected output
